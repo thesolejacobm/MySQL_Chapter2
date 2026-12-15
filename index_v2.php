@@ -14,7 +14,7 @@
 	}
 
     $query = 
-        "SELECT vendors.vendor_id, vendor_name, invoice_number, invoice_total, invoice_date, 
+        "SELECT vendors.vendor_id, vendor_name, invoice_number, invoice_total, invoice_date 
          FROM vendors INNER JOIN invoices 
              ON vendors.vendor_id = invoices.vendor_id 
          WHERE invoice_total >= 500 
