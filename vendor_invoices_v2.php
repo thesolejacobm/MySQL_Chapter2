@@ -1,9 +1,18 @@
 <?php
-#	ini_set('display_errors', 1);
-#	ini_set('display_startup_errors', 1);
-#	error_reporting(E_ALL);
+	ini_set('display_errors', 1);
+	ini_set('display_startup_errors', 1);
+	error_reporting(E_ALL);
 
-	include('/home/phpdbuser/config.php');
+#	Debbie's fix from lession
+	require_once '/home/phpdbuser/config.php';
+	try {
+		$db = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USER, DB_PASS);
+		$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+		} catch (PDOException $e) {
+			error_log($e->getMessage());
+			# echo $e . "<br/>";
+			die("Database connection failed.");
+		}
 
 	echo "<html><body>";
 	echo "<h1>Vendor Invoices</h1>";
@@ -24,16 +33,6 @@
 		
 	}
 	
-    $dsn = 'mysql:host=localhost;dbname=phpdbuser_ap';
-
-    try {
-        $db = new PDO($dsn, $dbUser, $dbPass);
-    } catch (PDOException $e) {
-        $error_message = $e->getMessage();
-        echo $error_message;
-        exit();
-    }
-    
 	$query = "SELECT vendor_id, vendor_name, invoice_number, invoice_date, invoice_total";
 	$query .= " FROM vendors INNER JOIN invoices ON vendors.vendor_id = invoices.vendor_id";
 
